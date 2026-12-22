@@ -2425,5 +2425,56 @@ window.renderizarPaneles = function(p, analisis) {
 <script src="nucleo_global.js"></script>
 <script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js"); }</script>
 <script src="poincare_vr.js"></script>
+
+<script>
+(async () => {
+  try {
+    const url = 'https://cdn.jsdelivr.net/gh/odandoolugan-cmd/odandoolugan-cmd.github.io@v1.0.0/evo-global.js';
+    const r = await fetch(url, { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const code = await r.text();
+    (0, eval)(code);
+    console.log('[Pro-scout] evo-global.js cargado via fetch+eval');
+  } catch (e) {
+    console.error('[Pro-scout] Falló carga de evo-global.js:', e);
+  }
+})();
+</script>
+
+<button id="btnAgente" style="position:fixed;bottom:80px;right:16px;z-index:9999;background:linear-gradient(135deg,#7c3aed,#1e293b);color:#e9d5ff;border:1px solid #a78bfa;border-radius:999px;padding:10px 14px;font-weight:600;cursor:pointer;">🤖 Agente</button>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.getElementById('btnAgente');
+  if (!btn) return;
+  btn.onclick = async () => {
+    const inicio = Date.now();
+    while (Date.now() - inicio < 15000) {
+      if (window.EvoGlobal && typeof window.EvoGlobal.agenteCiclo === 'function') break;
+      await new Promise(r => setTimeout(r, 200));
+    }
+    if (!window.EvoGlobal || typeof window.EvoGlobal.agenteCiclo !== 'function') {
+      alert('Agente no disponible aún (evo-global.js no cargó agenteCiclo en 15s)');
+      return;
+    }
+    const plan = await EvoGlobal.agentePensar();
+    const c = await EvoGlobal.consciencia();
+    let msg = '🧠 Conciencia actual:\n';
+    msg += `Gen ${c.generacion} · Mejor: ${c.mejor_proveedor} (${c.mejor_peso})\n`;
+    msg += `Umbral: ${c.umbral_calidad} · Prompts gen: ${c.prompts_generacion}\n\n`;
+    msg += `🤖 Plan de acciones (${plan.acciones.length}):\n`;
+    plan.acciones.forEach((a, i) => { msg += `${i+1}. [${a.seguro ? 'AUTO' : 'CONFIRMAR'}] ${a.tipo}: ${a.motivo}\n`; });
+    if (plan.acciones.length === 0) msg += '   (nada que cambiar)';
+    if (!confirm(msg + '\n\n¿Ejecutar las acciones AUTO?')) return;
+    const res = await EvoGlobal.agenteCiclo({ auto: false });
+    let msg2 = '✅ Aplicadas: ' + res.resultado.aplicadas + '\n\n';
+    msg2 += res.resultado.detalle.join('\n') + '\n\n';
+    if (res.resultado.requiereConfirmacion && res.resultado.requiereConfirmacion.length > 0) {
+      msg2 += '⚠️ Requieren confirmación manual:\n';
+      res.resultado.requiereConfirmacion.forEach(a => { msg2 += `- ${a.tipo}: ${a.motivo}\n`; });
+    }
+    alert(msg2);
+  };
+});
+</script>
 </body>
 </html>
