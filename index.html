@@ -1672,7 +1672,7 @@ async function buscarJugador() {
             if (p.edad > 32) lesionesNivel = 'ALTO';
             else if (p.edad > 28) lesionesNivel = 'MEDIO';
             
-            console.log(`🧬 OJEADOR: ${p.name} | Setun=${setunDecision} | BitNet=${bitnetNivel} | Finanzas=${finanzasEstado} | Lesiones=${lesionesNivel}`); if (window.EvoGlobal && EvoGlobal.registrarPaso) EvoGlobal.registrarPaso('Setun', setunDecision, 0);
+            console.log(`🧬 OJEADOR: ${p.name} | Setun=${setunDecision} | BitNet=${bitnetNivel} | Finanzas=${finanzasEstado} | Lesiones=${lesionesNivel}`); if (window.EvoGlobal && EvoGlobal.registrarPaso) EvoGlobal.registrarPaso('Setun', setunDecision, 0); if (window.EvoGlobal && EvoGlobal.registrarPaso) EvoGlobal.registrarPaso('Setun', setunDecision, 0);
             
             // Usar Setun de Consenso
             let consenso = null;
